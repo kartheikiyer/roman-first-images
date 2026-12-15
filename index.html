@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roman's view of the sky</title>
+<meta name="description" content="Drag between the Nancy Grace Roman Space Telescope's first images and older views of the same sky from DSS, 2MASS, VISTA, Spitzer, Hubble, Webb and more, all lined up on one pixel grid.">
+<meta property="og:title" content="Roman's view of the sky">
+<meta property="og:description" content="Notes on Roman's first pictures, compared to older data. Drag between telescopes on the same patch of sky.">
+<meta property="og:image" content="thumbs/carina.webp">
+<meta name="theme-color" content="#1f2bff">
+<link rel="preload" href="fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/carina_cliffs_roman.webp" as="image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" id="top"><b>Roman's view of the sky</b><i>notes on Roman's first pictures, compared to older data</i></a>
+    <nav id="topnav" aria-label="Fields"></nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <figure>
+      <div class="stage" id="hstage" style="--p:100%">
+        <img src="img/carina_cliffs_roman.webp" alt="Roman image of the Cosmic Cliffs in the Carina Nebula" width="1400" height="1120">
+        <div class="left"><img src="img/carina_cliffs_dss.webp" alt="Photographic plate image of the same patch of sky, Digitized Sky Survey" width="1400" height="1120"></div>
+        <div class="bar"><svg class="knob" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="20" fill="#1f2bff" stroke="#fff" stroke-width="1.5"/><path d="M-30 0H30M0 -30V30" stroke="#fff" stroke-width="1.5"/><path d="M-9 -5l-5 5 5 5M9 -5l5 5-5 5" fill="none" stroke="#fff" stroke-width="1.8"/></svg></div>
+        <span class="tag l">Palomar &amp; UK Schmidt, <span class="mono">1980s–1990s</span></span><span class="tag r">Roman, <span class="mono">2026</span></span>
+        <input class="sr" type="range" id="hrng" min="0" max="100" step="0.5" value="50" aria-label="Slider: photographic plates on the left, Roman on the right">
+      </div>
+      <figcaption><b>Fig. 1</b>Cosmic Cliffs, Carina Nebula. Left: photographic plates from the Digitized Sky Survey. Right: Roman. <span class="mono" style="color:var(--blue-ink)">0.41″/px</span></figcaption>
+    </figure>
+    <div>
+      <h1 id="hero-h">An evolving view of the sky</h1>
+      <p class="lede">NASA's Nancy Grace Roman Space Telescope has sent back its first pictures. Here they sit on top of older views of the same sky: photographic plates, infrared surveys, Spitzer, Hubble, Webb.</p>
+      <p class="lede">Every older image was redrawn onto Roman's own pixels, so you can drag between them and a star stays put.</p>
+      <div class="actions">
+        <a class="btn" href="#explore">Explore the six fields <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="textlink" href="#method">How the images were lined up</a>
+      </div>
+      <p class="remark">drag the line to compare the two images</p>
+    </div>
+  </div>
+</section>
+
+<section class="explore" id="explore" aria-labelledby="ex-h">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="ex-h">Earlier images of Roman's six fields</h2>
+      <p>Pick a field, then a telescope. Zoom anywhere, or open a close-up to see Roman at full resolution.</p>
+    </div>
+    <div class="fields" id="fields" role="group" aria-label="Field"></div>
+
+    <div class="main">
+      <div>
+        <div class="views" id="views" aria-label="View"></div>
+        <div class="stage" id="stage">
+          <div class="pz" id="pzR"><img id="ro" src="img/carina_roman.webp" alt=""></div>
+          <div class="left"><div class="pz" id="pzL"><img id="ly" src="img/carina_dss.webp" alt=""></div><p class="nodata" id="nodata" hidden>No data from this telescope in this view.</p></div>
+          <div class="pz" id="pzB"><svg id="boxes" preserveAspectRatio="none"></svg></div>
+          <div class="bar"><svg class="knob" viewBox="-32 -32 64 64" aria-hidden="true"><circle r="20" fill="#1f2bff" stroke="#fff" stroke-width="1.5"/><path d="M-30 0H30M0 -30V30" stroke="#fff" stroke-width="1.5"/><path d="M-9 -5l-5 5 5 5M9 -5l5 5-5 5" fill="none" stroke="#fff" stroke-width="1.8"/></svg></div>
+          <span class="tag l" id="tagL"></span><span class="tag r">Roman, <span class="mono">2026</span></span>
+          <div class="ov l"><svg class="compass" id="compass" viewBox="-27 -27 54 54" aria-label="Compass: north and east"></svg></div>
+          <div class="ov r"><div><span id="sbt"></span><div class="sb" id="sb"></div></div></div>
+          <div class="zc">
+            <span class="zr" id="zr">1.0×</span>
+            <button id="zin" aria-label="Zoom in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+            <button id="zout" aria-label="Zoom out"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+            <button id="zreset" aria-label="Reset zoom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+          </div>
+        </div>
+        <input class="sr" type="range" id="rng" min="0" max="100" step="0.5" value="50" aria-label="Slider: older telescope on the left, Roman on the right">
+        <div class="figline"><p id="cap"></p><span class="remark">drag the line to compare the two images</span></div>
+        <div class="tools">
+          <p class="hint" id="hint"></p>
+          <label id="boxlab"><input type="checkbox" id="showboxes" checked> Close-up boxes</label>
+          <button class="copy" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Copy link to this view</span></button>
+        </div>
+      </div>
+
+      <aside class="side" aria-label="Details">
+        <h3 class="cap">Same patch of sky, taken by</h3>
+        <div class="obs" id="obs" role="group" aria-label="Telescope"></div>
+        <div class="card" id="lcard"></div>
+        <div class="card" id="tcard"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" aria-labelledby="rd-h">
+  <div class="wrap reading">
+    <h2 id="rd-h">Reading these images:</h2>
+    <p>The images are matched using Gaia stars. Older pictures were mapped onto Roman's pixels, so a star here is a star there, to within a pixel.</p>
+    <p>Every picture is 'false colour'. Each telescope's card says which light became red, green and blue, so don't compare colours across them.</p>
+    <p>Pure black (e.g. in the JWST view of the Carina nebula) isn't empty sky. That telescope just never looked there, or its survey has a gap.</p>
+  </div>
+  <div class="wrap method" id="method">
+    <div>
+      <h2>How the images were lined up</h2>
+      <ol>
+        <li><b>Solve the Roman frames.</b> NASA's release images carry no sky coordinates, so the stars in each 2,000-pixel version were matched to Gaia DR3 and to astrometry.net's Tycho-2 index to fix where every pixel points.</li>
+        <li><b>Cut close-ups from the full-resolution files.</b> Each close-up is cropped straight from NASA's largest Roman release image (0.11″ per pixel; 0.22″ for the Milky Way core), then re-solved on its own against Gaia DR3 stars. Galaxy fields with too few stars were aligned by cross-correlating with the DECam image, and the result was checked against VISTA.</li>
+        <li><b>Put every other telescope on the same grid.</b> Survey and outreach images were resampled onto each view's pixel grid with the CDS hips2fits service. Matched features agree to within about one pixel in every view.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>What to keep in mind</h2>
+      <ul>
+        <li>Every image here is false colour. Each card says which wavelengths became which colours. Colours are not comparable between telescopes.</li>
+        <li>Black means no data: the telescope never imaged that patch, or the survey has a gap.</li>
+        <li>Zooming the full field enlarges a 2,000-pixel image. For real detail, open a close-up.</li>
+        <li>Saturated cores (white or flat orange blobs in DSS and 2MASS, for example in Orion) are real limits of those surveys, not processing errors.</li>
+        <li>The Roman images are NASA's processed outreach versions, not calibrated science data. The coronagraph image of Beta Carinae is left out.</li>
+      </ul>
+      <p class="cr">Roman images: <a href="https://www.nasa.gov/news-release/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/">NASA release</a>; filter-to-colour assignments from each image's NASA page. Reprojection: <a href="https://alasky.cds.unistra.fr/hips-image-services/hips2fits">CDS hips2fits</a> (Université de Strasbourg/CNRS). Survey colour recipes come from each HiPS survey's published metadata and, for X-rays, ESA's ESASky documentation.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Roman's view of the sky. (independent compilation, not an official NASA site.)</span>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
